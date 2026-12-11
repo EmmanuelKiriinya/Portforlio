@@ -75,6 +75,12 @@ class Settings(BaseSettings):
     LOCAL_STORAGE_DIR: str = "./media"
     LOCAL_PUBLIC_BASE_URL: str = "http://localhost:8000/media"
 
+    # --- Frontend cache revalidation ---------------------------------------
+    # Full URL of the Next.js route, e.g. https://site.vercel.app/api/revalidate.
+    # Must match REVALIDATE_SECRET on Vercel. Leave blank to disable.
+    FRONTEND_REVALIDATE_URL: str = ""
+    REVALIDATE_SECRET: str = ""
+
     MAX_UPLOAD_BYTES: int = 8 * 1024 * 1024  # 8 MB
     ALLOWED_IMAGE_TYPES: str = "image/jpeg,image/png,image/webp,image/svg+xml"
 

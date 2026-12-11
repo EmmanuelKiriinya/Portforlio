@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from app.api.admin import auth, content, dashboard, media, posts, projects, settings as admin_settings
 from app.api.public import routes as public_routes
 from app.config import settings
+from app.core.revalidate import trigger_revalidate
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("portfolio")
@@ -50,6 +51,22 @@ async def security_headers(request: Request, call_next):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
+
+
+_WRITE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
+
+
+@app.middleware("http")
+async def revalidate_frontend_on_admin_write(request: Request, call_next):
+    """Any successful admin write refreshes the public site's ISR cache."""
+    response = await call_next(request)
+    if (
+        request.method in _WRITE_METHODS
+        and request.url.path.startswith(f"{settings.API_V1_PREFIX}/admin/")
+        and response.status_code < 400
+    ):
+        trigger_revalidate()
     return response
 
 
