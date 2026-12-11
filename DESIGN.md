@@ -144,10 +144,10 @@ structural work: it marks section boundaries in place of a card border.
 Deliberately *not* uniform. Each earns its own treatment:
 
 - **Project** — no card. Full-bleed row, 2-col on desktop: image left, text
-  right, alternating. Radius 0 on the image, hairline rule below. Projects are
+  right, alternating. Image radius 14px (`--radius-media`), hairline rule below. Projects are
   the substance; they get editorial space, not a tile.
 - **Blog preview** — text-forward, cover image small and square (96px), radius
-  2px. Reads as an index entry.
+  8px (`--radius-media-sm`). Reads as an index entry.
 - **Certification** — compact bordered tile, radius 6px, issuer logo 32px. These
   are credentials: dense, scannable, comparable. A card is correct here.
 - **Testimonial** — no border at all. Large weave-lozenge quote mark, serif
@@ -155,6 +155,14 @@ Deliberately *not* uniform. Each earns its own treatment:
 - **Skill** — icon + name chip in a marquee. Radius 999px.
 
 Five different radii, five different borders, because five different jobs.
+
+**Media radius.** Photos and covers have their own pair of radii, separate from
+the component radii above: `--radius-media` (14px) for large images (project rows,
+cover images, the About portrait, images in article bodies) and `--radius-media-sm`
+(8px) for small ones (blog thumbnails, case-study gallery). The smaller value keeps
+a 96px thumbnail from reading rounder than a full-width cover. Logos (certification
+issuers, experience companies) are marks, not photos, and keep `--radius-hair`;
+avatars stay circular.
 
 ## Icons
 

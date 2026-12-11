@@ -22,7 +22,7 @@ export function ProjectRow({ project, index }: { project: ProjectSummary; index:
         href={`/projects/${project.slug}`}
         tabIndex={-1}
         aria-hidden="true"
-        className={`relative block aspect-[16/10] overflow-hidden bg-[var(--bg-raised)] ${flip ? "md:order-2" : ""}`}
+        className={`relative block aspect-[16/10] overflow-hidden rounded-[var(--radius-media)] bg-[var(--bg-raised)] ${flip ? "md:order-2" : ""}`}
       >
         <SmartImage
           src={cover}

@@ -17,7 +17,7 @@ export function PostCard({ post }: { post: PostSummary }) {
         href={`/blog/${post.slug}`}
         tabIndex={-1}
         aria-hidden="true"
-        className="relative hidden h-24 w-24 shrink-0 overflow-hidden rounded-[var(--radius-hair)] bg-[var(--bg-raised)] sm:block"
+        className="relative hidden h-24 w-24 shrink-0 overflow-hidden rounded-[var(--radius-media-sm)] bg-[var(--bg-raised)] sm:block"
       >
         <SmartImage
           src={cover}

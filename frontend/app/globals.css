@@ -25,6 +25,10 @@
 
   --radius-hair: 2px;
   --radius-tile: 6px;
+  /* Photos and cover images: large ones soften visibly, small ones less so,
+     so a thumbnail and a hero read as the same curve (DESIGN.md, radius). */
+  --radius-media: 14px;
+  --radius-media-sm: 8px;
   --radius-chip: 999px;
   --radius-button: 999px;
 
@@ -385,14 +389,14 @@ section[id] { scroll-margin-top: 4rem; }
 }
 
 .prose figure { margin-block: 2em; }
-.prose figure img { border-radius: var(--radius-hair); width: 100%; height: auto; }
+.prose figure img { border-radius: var(--radius-media); width: 100%; height: auto; }
 .prose figcaption {
   font-family: var(--font-display);
   font-size: var(--text-sm);
   color: var(--muted);
   margin-top: 0.7em;
 }
-.prose img { border-radius: var(--radius-hair); }
+.prose img { border-radius: var(--radius-media); }
 
 .prose table {
   width: 100%;

@@ -117,7 +117,7 @@ export default async function BlogPage({
               href={`/blog/${featured.slug}`}
               tabIndex={-1}
               aria-hidden="true"
-              className="relative order-1 block aspect-[16/10] overflow-hidden rounded-[var(--radius-hair)] bg-[var(--bg-raised)] md:order-2"
+              className="relative order-1 block aspect-[16/10] overflow-hidden rounded-[var(--radius-media)] bg-[var(--bg-raised)] md:order-2"
             >
               <SmartImage
                 src={imageUrl(featured.cover_image)}

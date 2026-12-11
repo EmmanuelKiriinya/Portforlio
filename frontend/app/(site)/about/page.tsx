@@ -76,7 +76,7 @@ export default async function AboutPage() {
 
         <aside className="space-y-12">
           {portrait ? (
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-tile)] border border-[var(--line)] bg-[var(--bg-raised)]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--bg-raised)]">
               <SmartImage
                 src={portrait}
                 alt={altText(profile.about_image ?? profile.profile_image, profile.name)}

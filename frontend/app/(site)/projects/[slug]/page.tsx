@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {cover ? (
         <div className="shell mt-12">
-          <div className="relative aspect-[21/9] w-full overflow-hidden rounded-[var(--radius-tile)] border border-[var(--line)] bg-[var(--bg-raised)]">
+          <div className="relative aspect-[21/9] w-full overflow-hidden rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--bg-raised)]">
             <SmartImage
               src={cover}
               alt={altText(project.cover_image, project.title)}
@@ -174,7 +174,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {project.gallery.map((item) => (
                   <figure key={item.id}>
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-hair)] border border-[var(--line)] bg-[var(--bg-raised)]">
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-media-sm)] border border-[var(--line)] bg-[var(--bg-raised)]">
                       <SmartImage
                         src={imageUrl(item.media)}
                         alt={altText(item.media, `${project.title} screenshot`)}

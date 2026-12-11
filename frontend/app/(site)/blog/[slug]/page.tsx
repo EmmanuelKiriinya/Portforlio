@@ -139,7 +139,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       {cover ? (
         <div className="shell mt-10 max-w-4xl">
           <figure>
-            <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-tile)] border border-[var(--line)] bg-[var(--bg-raised)]">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--bg-raised)]">
               <SmartImage
                 src={cover}
                 alt={altText(post.cover_image, post.title)}
