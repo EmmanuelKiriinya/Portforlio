@@ -9,6 +9,8 @@ import { ExternalLinkIcon } from "@/components/ui/icons";
  */
 export function CertificationTile({ certification }: { certification: Certification }) {
   const logo = imageUrl(certification.issuer_logo);
+  const certificate = imageUrl(certification.certificate_image);
+  const certificateFull = certification.certificate_image?.public_url ?? certificate;
   const year = certification.issue_date
     ? new Date(certification.issue_date).getUTCFullYear()
     : null;
@@ -17,6 +19,26 @@ export function CertificationTile({ certification }: { certification: Certificat
 
   return (
     <article className="flex h-full flex-col rounded-[var(--radius-tile)] border border-[var(--line)] bg-[var(--surface)] p-5 shadow-[var(--shadow-tile)] transition-colors hover:border-[var(--line-strong)]">
+      {certificate && certificateFull ? (
+        // The certificate itself, shown whole (object-contain) so its text is
+        // never cropped. Opens the full-resolution original.
+        <a
+          href={certificateFull}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View the ${certification.name} certificate`}
+          className="relative -mx-1 -mt-1 mb-5 block aspect-[4/3] overflow-hidden rounded-[var(--radius-media-sm)] border border-[var(--line)] bg-[var(--bg-raised)]"
+        >
+          <SmartImage
+            src={certificate}
+            alt={altText(certification.certificate_image, `${certification.name} certificate`)}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+            className="object-contain"
+          />
+        </a>
+      ) : null}
+
       <div className="flex items-start gap-3.5">
         <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-[var(--radius-hair)] bg-[var(--bg-raised)]">
           <SmartImage
@@ -82,9 +104,9 @@ export function CertificationTile({ certification }: { certification: Certificat
             <ExternalLinkIcon size={13} />
           </a>
         ) : null}
-        {certification.certificate_image?.public_url ? (
+        {certificateFull ? (
           <a
-            href={certification.certificate_image.public_url}
+            href={certificateFull}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-[var(--radius-button)] border border-transparent px-2 py-1.5 text-sm text-[var(--muted)] underline decoration-[var(--line-strong)] underline-offset-4 transition-colors hover:text-[var(--gold)]"

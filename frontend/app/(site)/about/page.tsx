@@ -3,18 +3,23 @@ import { api } from "@/lib/api";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { SectionHeading, EmptyState, ButtonLink } from "@/components/ui";
 import { WeaveRule } from "@/components/weave/Weave";
+import { CertificationTile } from "@/components/home/CertificationTile";
 import { imageUrl, altText, initials, dateRange } from "@/lib/utils";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Background, areas of expertise, and education.",
+  description: "Background, areas of expertise, education, and certifications.",
   alternates: { canonical: "/about" },
 };
 
 export default async function AboutPage() {
-  const [profile, education] = await Promise.all([api.profile(), api.education()]);
+  const [profile, education, certifications] = await Promise.all([
+    api.profile(),
+    api.education(),
+    api.certifications(),
+  ]);
 
   if (!profile) {
     return (
@@ -141,6 +146,17 @@ export default async function AboutPage() {
               </li>
             ))}
           </ul>
+        </section>
+      ) : null}
+
+      {certifications && certifications.length > 0 ? (
+        <section className="mt-24" aria-labelledby="certifications-heading">
+          <SectionHeading id="certifications-heading" title="Certifications" />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {certifications.map((cert) => (
+              <CertificationTile key={cert.id} certification={cert} />
+            ))}
+          </div>
         </section>
       ) : null}
     </div>
