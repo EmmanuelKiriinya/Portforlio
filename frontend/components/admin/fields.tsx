@@ -56,8 +56,11 @@ export function Banner({ tone, children }: { tone: "error" | "success"; children
 }
 
 export function AdminButton({
-  tone = "primary", className = "", ...props
+  tone = "primary", className = "", type = "button", ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { tone?: "primary" | "secondary" | "danger" }) {
+  // Defaults to type="button": a bare <button> inside a <form> submits it, which
+  // made "Upload image" in the media picker save and close the surrounding form.
+  // Submit buttons must say type="submit" explicitly.
   const tones = {
     primary: "border-[var(--gold)] bg-[var(--gold)] text-[var(--on-accent)] hover:bg-[var(--clay)] hover:border-[var(--clay)]",
     secondary: "border-[var(--line-strong)] hover:border-[var(--gold)] hover:text-[var(--gold)]",
@@ -66,6 +69,7 @@ export function AdminButton({
   return (
     <button
       {...props}
+      type={type}
       className={`inline-flex items-center justify-center gap-2 rounded-[var(--radius-hair)] border px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 ${tones[tone]} ${className}`}
     />
   );

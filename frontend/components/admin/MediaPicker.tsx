@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { adminApi, ApiError } from "@/lib/api";
 import type { Media } from "@/lib/types";
 import { SmartImage } from "@/components/ui/SmartImage";
@@ -258,9 +259,11 @@ export function MediaPickerDialog({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
+  // Portalled to <body>: every caller renders this inside a <form>, and without
+  // the portal pressing Enter in the search box would submit that form.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -281,7 +284,8 @@ export function MediaPickerDialog({
           onSelect={(media) => { onSelect(media); onClose(); }}
         />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
